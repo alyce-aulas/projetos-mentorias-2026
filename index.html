@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula Tailwind - Clone Instagram</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    h2 { background: #e34c26; color: #fff; padding: .5rem 1rem; border-radius: 6px 6px 0 0; margin-bottom: 0; }
+    pre { background: #1e1e1e; color: #f1f1f1; padding: 1rem; margin-top: 0; border-radius: 0 0 6px 6px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <h2>Código HTML</h2>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-br"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Clone Instagram&lt;/title&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+    &lt;link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body class="min-h-screen bg-gray-100 text-slate-900"&gt; 
+    &lt;header class="sticky top-0 z-50 bg-white border-b border-gray-200"&gt;
+        &lt;div class="max-w-5xl mx-auto px-4"&gt;
+            &lt;div class="flex items-center justify-between h-14 md:h-16"&gt;
+                &lt;h1 class="text-xl font-semibold"&gt;Instagram&lt;/h1&gt;
+
+                &lt;button class="md:hidden"&gt;
+                    &lt;i class="bx bx-menu"&gt;&lt;/i&gt;
+                &lt;/button&gt;
+
+                &lt;div class="hidden md:flex items-center"&gt;
+                    &lt;div class="relative"&gt;
+                        &lt;input type="text" class="w-64 h-9 bg-gray-100 pr-4 pl-4 rounded-lg text-sm"&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class="hidden md:flex items-center gap-5"&gt;
+                    &lt;button class="flex items-center"&gt;
+                        &lt;i class="bx bx-home text-xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="flex items-center"&gt;
+                        &lt;i class="bx bx-search text-xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="flex items-center"&gt;
+                        &lt;i class="bx bx-plus text-xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="flex items-center"&gt;
+                        &lt;i class="bx bx-heart text-xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="flex items-center"&gt;
+                        &lt;i class="bx bx-user text-xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500"&gt;&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;main class="max-w-5xl mx-auto px-4 py-4 pb-20 md:px-8 md:py-8"&gt;
+        &lt;div class="flex gap-8"&gt;
+            &lt;div class="flex-1 max-w-lg mx-auto md:mx-0"&gt;
+                &lt;section class="bg-white border border-gray-200 rounded-lg p-4 mb-4"&gt;
+                    &lt;div class="flex gap-4 overflow-x-auto"&gt;
+                        &lt;div class="flex flex-col items-center flex-shrink-0"&gt;
+                            &lt;div class="w-16 h-16 rounded-full p-0.5 bg-gray-100 md:w-20 md:h-20"&gt;
+                                &lt;div class="w-full h-full rounded-full p-0.5 bg-white"&gt;
+                                    &lt;div class="w-full h-full rounded-full bg-gray-100 flex items-center justify-center"&gt;
+                                        &lt;span class="text-2xl text-gray-500"&gt;
+                                            +
+                                        &lt;/span&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                            &lt;span class="text-xs mt-1 w-16 text-center md:20"&gt;Você&lt;/span&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class="flex flex-col items-center flex-shrink-0"&gt;
+                            &lt;div class="w-16 h-16 rounded-full p-0.5 bg-gray-100 md:w-20 md:h-20"&gt;
+                                &lt;div class="w-full h-full rounded-full p-0.5 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500"&gt;
+                                    &lt;div class="w-full h-full rounded-full bg-white-100 flex items-center justify-center"&gt;
+                                        &lt;img class="w-full h-full object-cover rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTipVCDJLKZiNA3kwRtRjp3wx9rKWtbC0oFbjcm1FChoQ&amp;s=10" alt=""&gt;  
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                            &lt;span class="text-xs mt-1 w-16 text-center md:w-20"&gt;Ana&lt;/span&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class="flex flex-col items-center flex-shrink-0"&gt;
+                            &lt;div class="w-16 h-16 rounded-full p-0.5 bg-gray-100 md:w-20 md:h-20"&gt;
+                                &lt;div class="w-full h-full rounded-full p-0.5 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500"&gt;
+                                    &lt;div class="w-full h-full rounded-full bg-white-100 flex items-center justify-center"&gt;
+                                        &lt;img class="w-full h-full object-cover rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqltXMH2TzIIpSpagF6rfTiApKmF22QpMnDUI8dtFHYA&amp;s=10" alt=""&gt;  
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                            &lt;span class="text-xs mt-1 w-16 text-center md:w-20"&gt;Daniel&lt;/span&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class="flex flex-col items-center flex-shrink-0"&gt;
+                            &lt;div class="w-16 h-16 rounded-full p-0.5 bg-gray-100 md:w-20 md:h-20"&gt;
+                                &lt;div class="w-full h-full rounded-full p-0.5 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500"&gt;
+                                    &lt;div class="w-full h-full rounded-full bg-white-100 flex items-center justify-center"&gt;
+                                        &lt;img class="w-full h-full object-cover rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRoPoHyORgGlIZVsTYILT8Dqcc8WS-uKBSKgLWOCLboQ&amp;s=10" alt=""&gt;  
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                            &lt;span class="text-xs mt-1 w-16 text-center md:w-20"&gt;Manuel&lt;/span&gt;
+                        &lt;/div&gt;
+
+                    &lt;/div&gt;
+                &lt;/section&gt;
+
+                &lt;article class="bg-white border border-gray-200 rounded-lg mb-4"&gt;
+                    &lt;header class="flex items-center justify-between p-3"&gt;
+                        &lt;div class="flex items-center gap-3"&gt;
+                            &lt;div class="w-10 h-10 rounded-full p-0.5 bg-gray-100"&gt;
+                                &lt;div class="w-full h-full rounded-full p-0.5 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500"&gt;
+                                    &lt;div class="w-full h-full rounded-full bg-white-100 flex items-center justify-center"&gt;
+                                        &lt;img class="w-full h-full object-cover rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTipVCDJLKZiNA3kwRtRjp3wx9rKWtbC0oFbjcm1FChoQ&amp;s=10" alt=""&gt;  
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+
+                            &lt;div&gt;
+                                &lt;p class="text-sm font-semibold"&gt;artist_six_seven&lt;/p&gt;
+                                &lt;p class="text-xs text-gray-500"&gt;Altos, PI&lt;/p&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+
+                        &lt;button&gt;
+                            &lt;i class="bx bx-dots-horizontal-rounded"&gt;&lt;/i&gt;
+                        &lt;/button&gt;
+                    &lt;/header&gt;
+
+                    &lt;div class="bg-gray-100 relative"&gt;
+                        &lt;img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0TYs5a73rHl_5tN8Gfy6taeHTKLmh76dXvzx3WG5HAQ&amp;s=10" alt=""&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="p-3"&gt;
+                        &lt;div class="flex items-center justify-between mb-3"&gt;
+                            &lt;div class="flex items-center gap-4"&gt;
+                                &lt;button&gt;
+                                    &lt;i class="bx bx-heart text-2xl"&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                                &lt;button&gt;
+                                    &lt;i class="bx bx-message-circle-reply text-2xl"&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                                &lt;button&gt;
+                                    &lt;i class="bx bx-send text-2xl"&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                            &lt;/div&gt;
+
+                            &lt;button&gt;
+                                &lt;i class="bx bx-bookmark text-2xl"&gt;&lt;/i&gt;
+                            &lt;/button&gt;
+                        &lt;/div&gt;
+
+                        &lt;p class="font-semibold text-sm mb-2"&gt;
+                            1.234 curtidas
+                        &lt;/p&gt;
+
+                        &lt;p class="text-sm"&gt;
+                            &lt;span class="font-semibold"&gt;artist_six_seven&lt;/span&gt;
+                            &lt;span class="text-slate-900/90"&gt;
+                                Tenho duas paixões: desenho e gatos. Então decidi unir as duas coisas e compartilhar aqui! #Desenho #Gatos
+                            &lt;/span&gt;
+                        &lt;/p&gt;
+
+                        &lt;button class="text-sm text-gray-500 mt-1"&gt;
+                            Ver todos os 42 comentários
+                        &lt;/button&gt;
+
+                        &lt;p class="text-xs text-gray-500 mt-2 uppercase"&gt;
+                            há 2 horas
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+
+                &lt;/article&gt;
+
+                &lt;article class="bg-white border border-gray-200 rounded-lg mb-4"&gt;
+                    &lt;header class="flex items-center justify-between p-3"&gt;
+                        &lt;div class="flex items-center gap-3"&gt;
+                            &lt;div class="w-10 h-10 rounded-full p-0.5 bg-gray-100"&gt;
+                                &lt;div class="w-full h-full rounded-full p-0.5 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500"&gt;
+                                    &lt;div class="w-full h-full rounded-full bg-white-100 flex items-center justify-center"&gt;
+                                        &lt;img class="w-full h-full object-cover rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRoPoHyORgGlIZVsTYILT8Dqcc8WS-uKBSKgLWOCLboQ&amp;s=10" alt=""&gt;  
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+
+                            &lt;div&gt;
+                                &lt;p class="text-sm font-semibold"&gt;fulaninho_pro_player&lt;/p&gt;
+                                &lt;p class="text-xs text-gray-500"&gt;Altos, PI&lt;/p&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+
+                        &lt;button&gt;
+                            &lt;i class="bx bx-dots-horizontal-rounded"&gt;&lt;/i&gt;
+                        &lt;/button&gt;
+                    &lt;/header&gt;
+
+                    &lt;div class="bg-gray-100 relative"&gt;
+                        &lt;img src="https://s2-techtudo.glbimg.com/is3NQqaegRrOVPRI939KUOiFDwc=/0x0:3840x2160/888x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2026/X/v/PKLIFWQBeh5qzcT4vtyw/imagem-2026-08-06-115409149.png" alt=""&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="p-3"&gt;
+                        &lt;div class="flex items-center justify-between mb-3"&gt;
+                            &lt;div class="flex items-center gap-4"&gt;
+                                &lt;button&gt;
+                                    &lt;i class="bx bx-heart text-2xl"&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                                &lt;button&gt;
+                                    &lt;i class="bx bx-message-circle-reply text-2xl"&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                                &lt;button&gt;
+                                    &lt;i class="bx bx-send text-2xl"&gt;&lt;/i&gt;
+                                &lt;/button&gt;
+                            &lt;/div&gt;
+
+                            &lt;button&gt;
+                                &lt;i class="bx bx-bookmark text-2xl"&gt;&lt;/i&gt;
+                            &lt;/button&gt;
+                        &lt;/div&gt;
+
+                        &lt;p class="font-semibold text-sm mb-2"&gt;
+                            3.050 curtidas
+                        &lt;/p&gt;
+
+                        &lt;p class="text-sm"&gt;
+                            &lt;span class="font-semibold"&gt;fulaninho_pro_player&lt;/span&gt;
+                            &lt;span class="text-slate-900/90"&gt;
+                                Infelizmente, sem dinheiro pra jogar. Então vamos de zerar pelo YouTube! #GTAVI #YouTube #Semdinheiro
+                            &lt;/span&gt;
+                        &lt;/p&gt;
+
+                        &lt;button class="text-sm text-gray-500 mt-1"&gt;
+                            Ver todos os 102 comentários
+                        &lt;/button&gt;
+
+                        &lt;p class="text-xs text-gray-500 mt-2 uppercase"&gt;
+                            há 3 horas
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+
+                &lt;/article&gt;
+
+
+            &lt;/div&gt;
+
+            &lt;nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden"&gt;
+                &lt;div class="flex items-center justify-around px-4"&gt;
+                    &lt;button class="p-2"&gt;
+                        &lt;i class="bx bx-home text-2xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="p-2"&gt;
+                        &lt;i class="bx bx-search text-2xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="p-2"&gt;
+                        &lt;i class="bx bx-plus text-2xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="p-2"&gt;
+                        &lt;i class="bx bx-heart text-2xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                    &lt;button class="p-2"&gt;
+                        &lt;i class="bx bx-user text-2xl"&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/nav&gt;
+
+            &lt;aside class="hidden md:block w-80 flex-shrink-0"&gt;
+                &lt;div class="sticky top-20"&gt;
+                    &lt;div class="flex items-center justify-between mb-3"&gt;
+                        &lt;div class="flex items-center gap-3"&gt;
+                            &lt;img class="w-14 h-14 object-cover rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTipVCDJLKZiNA3kwRtRjp3wx9rKWtbC0oFbjcm1FChoQ&amp;s=10" alt=""&gt;
+
+                            &lt;div&gt;
+                                &lt;p class="text-sm font-semibold"&gt;artist_six_seven&lt;/p&gt;
+                                &lt;p class="text-sm text-gray-500"&gt;Ana Silva&lt;/p&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+
+                        &lt;button class="text-blue-500 text-sm font-semibold"&gt;Trocar&lt;/button&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="mb-4"&gt;
+                        &lt;div class="flex items-center justify-between mb-4"&gt;
+                            &lt;span class="text-sm font-semibold text-gray-500"&gt;
+                                Sugestões para você
+                            &lt;/span&gt;
+
+                            &lt;button class="text-xs font-semibold"&gt;
+                                Ver Tudo
+                            &lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="flex flex-col gap-3"&gt;
+                        &lt;div class="flex items justify-between"&gt;
+                            &lt;div class="flex items-center gap-3"&gt;
+                                &lt;img class="w-8 h-8 rounded-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuCMU-sPhN_KlqswUVfTAXONfM46gFkVrsUV3d59wyUA&amp;s=10" alt=""&gt;
+
+                                &lt;div&gt;
+                                    &lt;p class="text-sm font-semibold"&gt;André&lt;/p&gt;
+                                    &lt;p class="text-sm text-gray-500"&gt;Sugerido para você&lt;/p&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+
+                            &lt;button class="text-blue-500 text-xs font-semibold"&gt;Seguir&lt;/button&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class="flex items justify-between"&gt;
+                            &lt;div class="flex items-center gap-3"&gt;
+                                &lt;img class="w-8 h-8 rounded-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa2aEPe7LaIDhFrDNcb59EtK6iEUbvyfoQuOqLT2E7Lw&amp;s=10" alt=""&gt;
+
+                                &lt;div&gt;
+                                    &lt;p class="text-sm font-semibold"&gt;Eduarda&lt;/p&gt;
+                                    &lt;p class="text-sm text-gray-500"&gt;Sugerido para você&lt;/p&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+
+                            &lt;button class="text-blue-500 text-xs font-semibold"&gt;Seguir&lt;/button&gt;
+                        &lt;/div&gt;
+
+                            &lt;div class="flex items justify-between"&gt;
+                                &lt;div class="flex items-center gap-3"&gt;
+                                    &lt;img class="w-8 h-8 rounded-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuBTsoavDrf8fye_rWt1qI4mSzuYBLS16GICd0BZ9DCw&amp;s=10" alt=""&gt;
+
+                                    &lt;div&gt;
+                                        &lt;p class="text-sm font-semibold"&gt;Sara&lt;/p&gt;
+                                        &lt;p class="text-sm text-gray-500"&gt;Sugerido para você&lt;/p&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+
+                            &lt;button class="text-blue-500 text-xs font-semibold"&gt;Seguir&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="mt-8"&gt;
+                        &lt;p class="text-xs text-gray-500/60"&gt;
+                            Sobre - Ajuda - Imprensa - API - Carreira - Termos - Localizações - Idioma
+                        &lt;/p&gt;
+
+                        &lt;p class="text-xs text-gray-500/60 mt-4"&gt;
+                            2026 INSTAGRAM CLONE - AULA TAILWIND
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                    
+                &lt;/div&gt;
+            &lt;/aside&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+</body>
+</html>
